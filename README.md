@@ -50,13 +50,33 @@ WeasyPrint requires both Python packages and system-level libraries. The install
 
 ### macOS Setup
 
-#### Step 1: Install Homebrew (if not already installed)
+#### Quick Install (Recommended)
+
+Run the automated install script that handles everything for you:
+
+```bash
+chmod +x install-macos.sh
+./install-macos.sh
+```
+
+This script will:
+- ✅ Install Homebrew (if needed)
+- ✅ Install all system dependencies (pango, gdk-pixbuf, libffi)
+- ✅ Install WeasyPrint Python package
+- ✅ Verify the installation
+- ✅ Generate a test PDF
+
+#### Manual Installation
+
+If you prefer to install manually:
+
+**Step 1: Install Homebrew (if not already installed)**
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-#### Step 2: Install System Dependencies
+**Step 2: Install System Dependencies**
 
 WeasyPrint requires several system libraries for rendering:
 
@@ -174,40 +194,47 @@ pip install weasyprint
 
 ## Quick Start
 
-### 1. Clone or Download This Project
+### 1. Clone the Repository
 
 ```bash
-cd ~/Desktop
-git clone <your-repo-url> pdf-generation
+git clone https://github.com/markovskiL/pdf-generation.git
 cd pdf-generation
 ```
 
-### 2. Generate Your First PDF
+### 2. Install Dependencies (macOS)
+
+```bash
+chmod +x install-macos.sh
+./install-macos.sh
+```
+
+This will install everything and generate a test PDF automatically!
+
+### 3. Generate Your First PDF
 
 ```bash
 python3 generate_sample.py
 ```
 
-The script will ask you for:
-- **HTML file**: Press Enter to use default `sample.html`, or type your own filename
-- **CSS file**: Press Enter to use default `sample.css`, or type your own filename
+The script will show you available templates:
+```
+Available Templates:
+------------------------------------------------------------
+  1. proposal
 
-For quick testing with defaults, just press Enter twice:
-
-```bash
-python3 generate_sample.py
-# Press Enter for HTML (uses sample.html)
-# Press Enter for CSS (uses sample.css)
+  0. Use custom HTML and CSS files
+------------------------------------------------------------
+Select template number (or 0 for custom): 1
 ```
 
-This will create `output/sample-output.pdf` - a comprehensive example showcasing all available styles.
+Just type `1` and press Enter to use the proposal template.
 
-### 3. View the Output
+### 4. View the Output
 
 ```bash
-open output/sample-output.pdf  # macOS
-xdg-open output/sample-output.pdf  # Linux
-start output\sample-output.pdf  # Windows
+open output/proposal-output.pdf  # macOS
+xdg-open output/proposal-output.pdf  # Linux
+start output\proposal-output.pdf  # Windows
 ```
 
 ## Project Structure
@@ -215,49 +242,43 @@ start output\sample-output.pdf  # Windows
 ```
 pdf-generation/
 ├── README.md                 # This file
-├── STYLE_GUIDE.md           # CSS class documentation and usage guide
 ├── .gitignore               # Git ignore rules (excludes output/ folder)
-├── sample.css               # Professional stylesheet (reusable)
-├── sample.html              # Example HTML template
+├── install-macos.sh         # Quick install script for macOS
 ├── generate_sample.py       # Interactive PDF generation script
+├── templates/               # Template directory
+│   └── proposal/            # Business proposal template
+│       ├── proposal.html    # HTML template
+│       ├── proposal.css     # CSS stylesheet
+│       ├── README.md        # Template documentation
+│       └── STYLE_GUIDE.md   # CSS class reference
 └── output/                  # Generated PDFs (not tracked by git)
-    └── sample-output.pdf    # Example generated PDF
+    └── *.pdf                # Your generated PDFs
 ```
 
 ### File Descriptions
 
-#### `sample.css`
-The main stylesheet containing all PDF styling rules. Key sections include:
-
-- **Page Setup**: A4 sizing, margins, page breaks
-- **Base Styles**: Typography, colors, spacing
-- **Headers**: Title and subtitle formatting
-- **Content Boxes**: Company info, benefits, highlights, pricing
-- **Tables**: Professional tables with alternating rows
-- **Sections**: Multiple heading levels with color coding
-- **Signatures**: Professional signature blocks
-- **Utility Classes**: Text alignment, spacing, indentation
-
-#### `sample.html`
-A complete example HTML document demonstrating:
-
-- Business proposal structure
-- All CSS class usage
-- Table formatting
-- Multi-page layout
-- Signature sections
-- Professional document formatting
+#### `install-macos.sh`
+Automated installation script for macOS that:
+- Checks and installs Homebrew if needed
+- Installs all system dependencies (pango, gdk-pixbuf, libffi)
+- Installs WeasyPrint Python package
+- Verifies the installation works
+- Generates a test PDF
 
 #### `generate_sample.py`
-Interactive script for PDF generation. Features:
-
+Interactive PDF generation script. Features:
+- Template selection from `templates/` folder
 - Automatic library path configuration for macOS
-- Interactive prompts for HTML and CSS file selection
-- Default values for quick generation (just press Enter)
-- Automatic output filename generation based on HTML filename
+- File versioning to prevent overwrites (adds numbers in parentheses)
 - All PDFs saved to `output/` directory
-- File size reporting
-- Error handling with clear messages
+- File size reporting and error handling
+
+#### `templates/proposal/`
+Business proposal template with:
+- **proposal.html**: Complete example showcasing all CSS classes
+- **proposal.css**: Professional stylesheet optimized for business documents
+- **README.md**: Template-specific documentation and usage guide
+- **STYLE_GUIDE.md**: Complete CSS class reference with examples
 
 ## How It Works
 
