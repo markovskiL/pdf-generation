@@ -1,0 +1,357 @@
+/**
+ * Professional PDF Styles
+ * Optimized for WeasyPrint PDF generation
+ */
+
+/* ============================================
+   PAGE SETUP
+   ============================================ */
+
+@page {
+    margin: 2cm;
+    size: A4;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #1e3a5f;
+    font-size: 24pt;
+    margin: 0;
+    padding: 20px 0;
+    border-bottom: 3px solid #1e3a5f;
+}
+
+.header .subtitle {
+    font-size: 10pt;
+    margin-top: 10px;
+    color: #666;
+}
+
+/* ============================================
+   COMPANY/INFO BOXES
+   ============================================ */
+
+.company-box {
+    background-color: #f5f5f5;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid #1e3a5f;
+}
+
+.company-box h2 {
+    color: #1e3a5f;
+    font-size: 14pt;
+    margin: 0 0 10px 0;
+}
+
+.company-box p {
+    margin: 5px 0;
+    font-size: 10pt;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+
+.section-title {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 12px 15px;
+    font-size: 16pt;
+    font-weight: bold;
+    margin: 30px 0 20px 0;
+    page-break-after: avoid;
+}
+
+.phase-title {
+    background-color: #e8f0f8;
+    color: #1e3a5f;
+    padding: 10px 15px;
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 25px 0 15px 0;
+    page-break-after: avoid;
+}
+
+.subsection-title {
+    color: #1e3a5f;
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 20px 0 10px 0;
+    page-break-after: avoid;
+}
+
+/* ============================================
+   CONTENT BLOCKS
+   ============================================ */
+
+.content {
+    margin: 15px 0;
+}
+
+ul, ol {
+    margin: 10px 0;
+    padding-left: 25px;
+}
+
+li {
+    margin: 5px 0;
+}
+
+p {
+    margin: 10px 0;
+}
+
+/* ============================================
+   SPECIAL BOXES
+   ============================================ */
+
+/* Benefit/Success boxes (green accent) */
+.benefit-box {
+    background-color: #f9f9f9;
+    border-left: 3px solid #4CAF50;
+    padding: 10px 15px;
+    margin: 10px 0;
+}
+
+.benefit-box strong {
+    color: #4CAF50;
+}
+
+/* Highlight/Warning boxes (yellow accent) */
+.highlight-box {
+    background-color: #fff9e6;
+    border: 1px solid #ffd700;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+/* Price boxes (green background) */
+.price-box {
+    background-color: #e8f5e9;
+    border: 2px solid #4CAF50;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 14pt;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* Bank details (monospace) */
+.bank-details {
+    background-color: #f5f5f5;
+    padding: 15px;
+    margin: 15px 0;
+    font-family: monospace;
+    font-size: 11pt;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 10pt;
+}
+
+table th {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Payment tables (special formatting) */
+.payment-table {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.payment-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.payment-table .label {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    width: 40%;
+}
+
+/* ============================================
+   SIGNATURE SECTION
+   ============================================ */
+
+.signature-section {
+    margin-top: 50px;
+    page-break-inside: avoid;
+}
+
+.signature-box {
+    width: 45%;
+    display: inline-block;
+    vertical-align: top;
+    margin: 20px 2%;
+}
+
+.signature-box h3 {
+    color: #1e3a5f;
+    border-bottom: 2px solid #1e3a5f;
+    padding-bottom: 5px;
+}
+
+.signature-line {
+    margin-top: 40px;
+    border-bottom: 1px solid #333;
+    width: 100%;
+}
+
+/* ============================================
+   PAGE BREAKS
+   ============================================ */
+
+.page-break {
+    page-break-before: always;
+}
+
+.page-break-after {
+    page-break-after: always;
+}
+
+.no-break {
+    page-break-inside: avoid;
+}
+
+/* Keep titles with content */
+h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Text alignment */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+/* Indentation */
+.indent {
+    margin-left: 20px;
+}
+
+.double-indent {
+    margin-left: 40px;
+}
+
+/* Spacing */
+.mt-small {
+    margin-top: 10px;
+}
+
+.mt-medium {
+    margin-top: 20px;
+}
+
+.mt-large {
+    margin-top: 40px;
+}
+
+.mb-small {
+    margin-bottom: 10px;
+}
+
+.mb-medium {
+    margin-bottom: 20px;
+}
+
+.mb-large {
+    margin-bottom: 40px;
+}
+
+/* Text emphasis */
+.new-feature {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.important {
+    color: #1e3a5f;
+    font-weight: bold;
+}
+
+/* ============================================
+   PRINT OPTIMIZATIONS
+   ============================================ */
+
+/* Prevent widows and orphans */
+p, li {
+    orphans: 3;
+    widows: 3;
+}
+
+/* Better image handling */
+img {
+    max-width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+}
+
+/* Code blocks (if needed) */
+code, pre {
+    font-family: 'Courier New', monospace;
+    background-color: #f5f5f5;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+pre {
+    padding: 10px;
+    overflow-x: auto;
+    page-break-inside: avoid;
+}
